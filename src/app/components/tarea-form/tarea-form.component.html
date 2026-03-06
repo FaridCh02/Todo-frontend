@@ -1,0 +1,36 @@
+<div class="form-card">
+  <h2 class="form-title">➕ Nueva Tarea</h2>
+
+  <!-- Input título -->
+  <div class="form-row">
+    <input
+      type="text"
+      [(ngModel)]="titulo"
+      placeholder="Título de la tarea *"
+      class="input"
+    />
+
+    <!-- Select prioridad -->
+    <select [(ngModel)]="prioridad" class="select">
+      <option value="ALTA">🔴 Alta</option>
+      <option value="MEDIA">🟡 Media</option>
+      <option value="BAJA">🟢 Baja</option>
+    </select>
+  </div>
+
+  <!-- Textarea descripción -->
+  <div class="form-row">
+    <textarea
+      [(ngModel)]="descripcion"
+      placeholder="Descripción (opcional)"
+      class="textarea"
+    ></textarea>
+  </div>
+
+  <!-- Botón enviar -->
+  <div class="form-actions">
+    <button class="btn btn-primary" (click)="crearTarea()">
+      Agregar tarea
+    </button>
+  </div>
+</div>

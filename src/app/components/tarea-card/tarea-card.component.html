@@ -1,0 +1,37 @@
+<div class="task-card" [class.done]="tarea.completada">
+
+  <!-- Círculo de completado -->
+  <div class="task-check" (click)="onCompletar()">
+    {{ tarea.completada ? '✓' : '' }}
+  </div>
+
+  <!-- Contenido -->
+  <div class="task-body">
+    <div class="task-title">{{ tarea.titulo }}</div>
+
+    <div class="task-desc" *ngIf="tarea.descripcion">
+      {{ tarea.descripcion }}
+    </div>
+
+    <div class="task-meta">
+      <span class="badge" [ngClass]="'badge-' + tarea.prioridad">
+        {{ tarea.prioridad }}
+      </span>
+      <span class="task-date">{{ formatFecha(tarea.fechaCreacion) }}</span>
+    </div>
+  </div>
+
+  <!-- Botones -->
+  <div class="task-actions">
+    <button
+      *ngIf="!tarea.completada"
+      class="btn btn-sm btn-complete"
+      (click)="onCompletar()">
+      ✓
+    </button>
+    <button class="btn btn-sm btn-delete" (click)="onEliminar()">
+      ✕
+    </button>
+  </div>
+
+</div>
